@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreemSaase Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .gradient-bg {
+            background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc, #22d3ee);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-[#E0F2FE] min-h-screen">
+    <!-- Quick UI Mockup to show the user it works -->
+    <nav class="fixed top-0 w-full h-16 glass z-50 flex items-center justify-between px-6 shadow-sm">
+        <div class="flex items-center gap-2">
+            <div class="w-9 h-9 bg-[#0EA5E9] rounded-lg flex items-center justify-center shadow-lg">
+                <i data-lucide="play" class="text-white fill-current w-5 h-5"></i>
+            </div>
+            <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#0EA5E9] to-[#22D3EE]">STREEM</span>
+        </div>
+        <div class="hidden md:block w-96">
+            <input type="text" placeholder="Search..." class="w-full bg-white/50 border border-sky-100 rounded-full py-2 px-4 focus:outline-none focus:ring-2 focus:ring-sky-300 transition-all">
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="text-[#0EA5E9] font-bold">Log In</button>
+            <button class="bg-[#0EA5E9] text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-[#0369A1] transition-all">Sign Up</button>
+        </div>
+    </nav>
+
+    <div class="pt-20 p-8">
+        <div class="relative h-96 rounded-[2.5rem] overflow-hidden shadow-2xl mb-12">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-transparent"></div>
+            <div class="absolute inset-0 p-12 flex flex-col justify-center text-white">
+                <h1 class="text-6xl font-black mb-4 leading-tight">ULTIMATE <br> SHOWDOWN</h1>
+                <p class="text-lg text-sky-100 mb-8 max-w-md">The biggest tournament of the year is live now. Don't miss a second of the action.</p>
+                <button class="bg-white text-[#0EA5E9] w-fit px-10 py-4 rounded-2xl font-black shadow-xl">WATCH NOW</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="aspect-video rounded-2xl overflow-hidden shadow-lg group relative">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider">Live</div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 shrink-0"></div>
+                    <div>
+                        <h3 class="font-bold text-slate-800">Pro Gamer League</h3>
+                        <p class="text-sm text-slate-500">Valorant • 12K viewers</p>
+                    </div>
+                </div>
+            </div>
+            <!-- More cards... -->
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
