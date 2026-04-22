@@ -3,10 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StreemSaase - Full Premium Preview</title>
+    <title>StreemSaase - Interactive Stream Preview</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -29,13 +28,10 @@
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(14, 165, 233, 0.3); border-radius: 99px; }
-        @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-        .animate-gradient { background-size: 400% 400%; animation: gradient 15s ease infinite; }
     </style>
 </head>
-<body class="bg-brand-light text-slate-900 min-h-screen overflow-x-hidden transition-colors duration-500">
+<body class="bg-brand-light text-slate-900 min-h-screen">
     <div id="app" class="flex flex-col min-h-screen">
-        <!-- Navbar -->
         <nav class="fixed top-0 left-0 right-0 h-16 glass z-50 flex items-center justify-between px-6 shadow-sm">
             <div class="flex items-center gap-4">
                 <div class="w-9 h-9 bg-brand rounded-lg flex items-center justify-center shadow-lg shadow-brand/20">
@@ -43,89 +39,97 @@
                 </div>
                 <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand to-brand-accent tracking-tight">STREEM</span>
             </div>
-            <div class="hidden md:flex flex-1 max-w-lg mx-8">
-                <div class="relative w-full">
-                    <input type="text" placeholder="Search streams..." class="w-full bg-white/50 border border-brand/10 rounded-full py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-brand/30 transition-all">
-                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
-                </div>
-            </div>
             <div class="flex items-center gap-3">
-                <button class="bg-brand text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-brand-dark transition-all scale-95 hover:scale-100">Sign Up</button>
+                <button class="bg-brand text-white px-5 py-2 rounded-full font-bold shadow-md hover:bg-brand-dark transition-all">Watch Now</button>
             </div>
         </nav>
 
         <div class="flex flex-1 pt-16">
-            <!-- Sidebar -->
-            <aside class="fixed left-0 top-16 bottom-0 w-64 glass border-r-0 z-40 p-6 hidden lg:block overflow-y-auto custom-scrollbar">
-                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6 px-2">Recommended</h3>
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-brand/10 cursor-pointer transition-colors text-brand font-bold">
-                        <i data-lucide="gamepad-2" class="w-5 h-5"></i> <span>Gaming</span>
-                    </div>
-                    <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-brand/10 cursor-pointer transition-colors text-slate-600">
-                        <i data-lucide="users" class="w-5 h-5"></i> <span>IRL</span>
-                    </div>
-                    <div class="flex items-center gap-3 p-2 rounded-xl hover:bg-brand/10 cursor-pointer transition-colors text-slate-600">
-                        <i data-lucide="music" class="w-5 h-5"></i> <span>Music</span>
-                    </div>
-                </div>
-            </aside>
-
-            <!-- Main Content -->
-            <main class="flex-1 lg:ml-64 p-8 transition-all">
-                <!-- Hero Banner -->
-                <div class="relative h-[400px] rounded-[2.5rem] overflow-hidden shadow-2xl mb-12 group">
-                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
-                    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/40 to-transparent"></div>
-                    <div class="absolute inset-0 p-12 flex flex-col justify-center text-white max-w-2xl">
-                        <div class="flex items-center gap-2 mb-4">
-                            <span class="text-cyan-400 font-bold uppercase tracking-widest text-xs">Featured Live</span>
+            <main class="flex-1 p-4 md:p-8">
+                <!-- Interactive Player -->
+                <div class="max-w-6xl mx-auto space-y-6">
+                    <div id="player-container" class="relative aspect-video bg-black rounded-[2.5rem] overflow-hidden shadow-2xl group cursor-pointer">
+                        <img id="stream-img" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070" class="w-full h-full object-cover opacity-60 transition-opacity duration-700">
+                        
+                        <div id="play-overlay" class="absolute inset-0 flex items-center justify-center z-10">
+                            <button onclick="togglePlay()" class="w-24 h-24 bg-brand/90 backdrop-blur-md text-white rounded-full flex items-center justify-center shadow-2xl shadow-brand/50 hover:scale-110 transition-transform">
+                                <i id="play-icon-large" data-lucide="play" class="w-10 h-10 fill-current ml-2"></i>
+                            </button>
                         </div>
-                        <h1 class="text-6xl font-black mb-6 leading-tight">ULTIMATE <br> SHOWDOWN</h1>
-                        <p class="text-lg text-slate-200/90 mb-8 font-medium">Watch the world's best teams compete in the Valorant Global Invitational.</p>
-                        <button class="bg-white text-brand w-fit px-10 py-4 rounded-2xl font-black shadow-xl hover:scale-105 transition-transform">WATCH NOW</button>
-                    </div>
-                </div>
 
-                <!-- Grid -->
-                <h2 class="text-2xl font-black mb-8 flex items-center gap-3"><i data-lucide="trending-up" class="text-brand"></i> Trending Now</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Card 1 -->
-                    <div class="group cursor-pointer">
-                        <div class="relative aspect-video rounded-3xl overflow-hidden shadow-lg mb-4">
-                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-300">
-                            <div class="absolute top-4 left-4 bg-red-600 text-white text-[10px] font-black px-2 py-1 rounded-md uppercase tracking-wider animate-pulse">Live</div>
-                            <div class="absolute bottom-4 left-4 text-white text-xs font-bold flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 12.4K</div>
+                        <!-- Controls -->
+                        <div class="absolute bottom-0 left-0 right-0 p-8 pt-20 bg-gradient-to-t from-black/90 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 z-20">
+                            <div class="flex items-center justify-between text-white">
+                                <div class="flex items-center gap-6">
+                                    <button onclick="togglePlay()" class="hover:text-brand transition-colors"><i id="play-icon-small" data-lucide="play" class="w-6 h-6 fill-current"></i></button>
+                                    <div class="flex items-center gap-4">
+                                        <i data-lucide="volume-2" class="w-6 h-6"></i>
+                                        <div class="w-24 h-1.5 bg-white/20 rounded-full overflow-hidden">
+                                            <div class="w-2/3 h-full bg-brand"></div>
+                                        </div>
+                                    </div>
+                                    <span class="text-sm font-bold tracking-widest uppercase">02:45:12</span>
+                                </div>
+                                <div class="flex items-center gap-6">
+                                    <i data-lucide="settings" class="w-6 h-6 hover:rotate-45 transition-transform"></i>
+                                    <i data-lucide="maximize" class="w-6 h-6 hover:scale-110 transition-transform"></i>
+                                </div>
+                            </div>
                         </div>
-                        <div class="flex gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm shrink-0 border-2 border-brand/10"></div>
-                            <div>
-                                <h3 class="font-bold text-slate-800 group-hover:text-brand transition-colors">CHAMPIONSHIP QUALIFIERS</h3>
-                                <p class="text-sm text-slate-500 font-medium">AstroGamer • Valorant</p>
+
+                        <div class="absolute top-6 left-6 flex gap-3 z-20">
+                            <div class="bg-red-600 text-white text-[10px] font-black px-3 py-1 rounded-lg shadow-xl flex items-center gap-2 uppercase tracking-tighter">
+                                <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                                LIVE
                             </div>
                         </div>
                     </div>
-                    <!-- Card 2 -->
-                    <div class="group cursor-pointer">
-                        <div class="relative aspect-video rounded-3xl overflow-hidden shadow-lg mb-4">
-                            <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?w=800&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-300">
-                            <div class="absolute top-4 left-4 bg-red-600 text-white text-[10px] font-black px-2 py-1 rounded-md uppercase tracking-wider animate-pulse">Live</div>
-                            <div class="absolute bottom-4 left-4 text-white text-xs font-bold flex items-center gap-1"><i data-lucide="users" class="w-3 h-3"></i> 5.2K</div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="w-12 h-12 rounded-2xl bg-white shadow-sm shrink-0 border-2 border-brand/10"></div>
-                            <div>
-                                <h3 class="font-bold text-slate-800 group-hover:text-brand transition-colors">CHILL CHESS AND MUSIC</h3>
-                                <p class="text-sm text-slate-500 font-medium">GrandMasterB • Chess</p>
+
+                    <!-- Stream Info -->
+                    <div class="glass rounded-[2rem] p-8 shadow-xl">
+                        <div class="flex items-center justify-between gap-6 mb-6">
+                            <div class="flex items-center gap-5">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Astro" class="w-16 h-16 rounded-2xl border-4 border-white shadow-lg" alt="Avatar">
+                                <div>
+                                    <h1 class="text-2xl font-black text-slate-800">AstroGamer</h1>
+                                    <p class="text-brand font-bold text-sm">Valorant • 12,432 viewers</p>
+                                </div>
                             </div>
+                            <button class="bg-brand text-white px-8 py-3 rounded-2xl font-black shadow-lg hover:shadow-brand/30 transition-all">FOLLOW</button>
                         </div>
+                        <h2 class="text-xl font-black text-slate-800 uppercase tracking-tight">CHAMPIONSHIP QUALIFIERS - DAY 3</h2>
                     </div>
                 </div>
             </main>
         </div>
     </div>
+
     <script>
         lucide.createIcons();
+        let isPlaying = false;
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const img = document.getElementById('stream-img');
+            const overlay = document.getElementById('play-overlay');
+            const largeIcon = document.getElementById('play-icon-large');
+            const smallIcon = document.getElementById('play-icon-small');
+
+            if (isPlaying) {
+                img.classList.remove('opacity-60');
+                img.classList.add('opacity-100');
+                overlay.classList.add('opacity-0');
+                overlay.classList.add('pointer-events-none');
+                smallIcon.setAttribute('data-lucide', 'pause');
+            } else {
+                img.classList.remove('opacity-100');
+                img.classList.add('opacity-60');
+                overlay.classList.remove('opacity-0');
+                overlay.classList.remove('pointer-events-none');
+                smallIcon.setAttribute('data-lucide', 'play');
+            }
+            lucide.createIcons();
+        }
     </script>
 </body>
 </html>
